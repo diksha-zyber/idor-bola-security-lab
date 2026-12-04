@@ -57,7 +57,7 @@ def get_current_user(
     return users[token]
 
 
-# INTENTIONALLY VULNERABLE ENDPOINT
+# REMEDIATED ENDPOINT - OWNERSHIP CHECK IMPLEMENTED
 
 @app.get("/api/students/{student_id}")
 def get_student(
