@@ -47,13 +47,13 @@ The Python virtual environment (`venv`) is local and is not intended to be uploa
 Clone the repository:
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/diksha-zyber/idor-bola-security-lab.git
 ```
 
 Enter the project directory:
 
 ```bash
-cd IDOR_BOLA_POC
+cd idor-bola-security-lab
 ```
 
 Create a virtual environment:
@@ -71,79 +71,5 @@ Activate it on Windows PowerShell:
 Install dependencies:
 
 ```bash
-python -m pip install fastapi uvicorn pytest httpx
+python -m pip install -r requirements.txt
 ```
-
-## Running the Application
-
-Start the local API server:
-
-```bash
-python -m uvicorn main:app --reload
-```
-
-The application will be available at:
-
-`http://127.0.0.1:8000`
-
-## Demo Accounts
-
-| User | Demo token | Owned record |
-|---|---|---|
-| User A | token-user-a | Student 101 |
-| User B | token-user-b | Student 104 |
-
-These are hardcoded demonstration tokens for a local security lab, not production authentication credentials.
-
-## Security Testing
-
-Example request using User A's token:
-
-```bash
-curl.exe -i -H "Authorization: Bearer token-user-a" http://127.0.0.1:8000/api/students/101
-```
-
-Expected result: `200 OK`.
-
-Attempt to access User B's record:
-
-```bash
-curl.exe -i -H "Authorization: Bearer token-user-a" http://127.0.0.1:8000/api/students/104
-```
-
-Expected result after remediation: `403 Forbidden`.
-
-## Automated Testing
-
-Run the automated tests:
-
-```bash
-python -m pytest -v
-```
-
-The project includes four authorization tests covering:
-
-1. User A accessing their own record.
-2. User A being blocked from User B's record.
-3. User B accessing their own record.
-4. User B being blocked from User A's record.
-
-All four tests passed in the recorded test run.
-
-## Vulnerability Remediation
-
-The BOLA vulnerability was fixed by checking whether the authenticated user owns the requested student record.
-
-Unauthorized access attempts are rejected with HTTP `403 Forbidden`.
-
-See `Vulnerability_Report.md` for the full assessment, reproduction steps, impact, CVSS assessment and remediation details.
-
-## Evidence
-
-The `evidence/` directory contains the recorded results of the manual and automated tests.
-
-## Disclaimer
-
-This project is an educational security simulation using a self-created local API and synthetic student information.
-
-It is not a report of a vulnerability discovered in a real production application. Testing is intended for the local environment only.
