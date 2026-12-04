@@ -1,0 +1,48 @@
+# Evidence 1 — Unauthenticated Student Data Access
+
+## Test Environment
+- Application: IDOR/BOLA Security Testing Lab
+- Host: 127.0.0.1
+- Port: 8000
+- Testing method: cURL
+- Authentication: None
+
+## Test 1 — Student ID 101
+
+Request:
+```bash
+curl.exe -i http://127.0.0.1:8000/api/students/101
+```
+
+Response:
+- HTTP Status: 200 OK
+- Content-Type: application/json
+
+Response body:
+```json
+{"id":101,"name":"Student A","email":"studenta@example.test"}
+```
+
+## Test 2 — Student ID 104
+
+Request:
+```bash
+curl.exe -i http://127.0.0.1:8000/api/students/104
+```
+
+Response:
+- HTTP Status: 200 OK
+- Content-Type: application/json
+
+Response body:
+```json
+{"id":104,"name":"Student B","email":"studentb@example.test"}
+```
+
+## Observation
+
+Both student records were accessible without providing authentication credentials, session cookies, or authorization headers.
+
+## Preliminary Finding
+
+Unauthenticated access to student records due to missing authentication and authorization controls in the intentionally vulnerable local test API.

@@ -1,0 +1,41 @@
+
+# Evidence 2 — Broken Object Level Authorization (BOLA)
+
+## Test Environment
+Application: Local IDOR/BOLA Security Testing Lab
+Host: 127.0.0.1
+Authentication: Bearer token
+User A token: token-user-a
+
+## Test 1 — User A accesses their own record
+
+Request:
+curl.exe -i -H "Authorization: Bearer token-user-a" http://127.0.0.1:8000/api/students/101
+
+Result: HTTP 200 OK
+
+User A successfully accessed Student 101.
+
+## Test 2 — User A accesses User B's record
+
+Request:
+curl.exe -i -H "Authorization: Bearer token-user-a" http://127.0.0.1:8000/api/students/104
+
+Result: HTTP 200 OK
+
+Response:
+{"requested_by":"User A","student":{"id":104,"name":"Student B","email":"studentb@example.test"}}
+
+## Security Observation
+
+User A successfully accessed Student B's information using a valid User A token.
+
+The API authenticated User A but failed to verify whether User A was authorized to access Student 104.
+
+## Finding
+
+Broken Object Level Authorization (BOLA).
+
+## Root Cause
+
+The endpoint does not enforce the ownership relationship between the authenticated user and the requested student record.

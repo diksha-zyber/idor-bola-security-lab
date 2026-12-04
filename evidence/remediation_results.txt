@@ -1,0 +1,59 @@
+
+# Evidence 3 — BOLA Remediation Results
+
+## Test Environment
+Application: Local IDOR/BOLA Security Testing Lab
+Testing Method: cURL
+Authentication: Bearer Token
+
+## Test 1 — User A accessing Student 101
+Request:
+GET /api/students/101
+
+Token: token-user-a
+
+Result: 200 OK
+
+Observation: User A successfully accessed their own record.
+
+## Test 2 — User A accessing Student 104
+Request:
+GET /api/students/104
+
+Token: token-user-a
+
+Result: 403 Forbidden
+
+Response:
+Access denied: You do not own this student record.
+
+Observation: User A was prevented from accessing User B's record.
+
+## Test 3 — User B accessing Student 104
+Request:
+GET /api/students/104
+
+Token: token-user-b
+
+Result: 200 OK
+
+Observation: User B successfully accessed their own record.
+
+## Test 4 — User B accessing Student 101
+Request:
+GET /api/students/101
+
+Token: token-user-b
+
+Result: 403 Forbidden
+
+Response:
+Access denied: You do not own this student record.
+
+Observation: User B was prevented from accessing User A's record.
+
+## Conclusion
+
+The ownership authorization check successfully prevents unauthorized cross-user access.
+
+The BOLA vulnerability demonstrated in the intentionally vulnerable local API has been remediated.

@@ -1,0 +1,23 @@
+AUTOMATED SECURITY TEST RESULTS
+
+Project: IDOR/BOLA Security Testing Lab
+Testing Framework: Pytest
+Python Version: 3.11.9
+
+Test Results:
+
+1. User A can access own record - PASSED
+2. User A cannot access User B record - PASSED
+3. User B can access own record - PASSED
+4. User B cannot access User A record - PASSED
+
+Total Tests: 4
+Passed: 4
+Failed: 0
+
+Execution Time: 1.26 seconds
+
+Conclusion:
+All four automated authorization tests passed.
+The implemented ownership validation successfully
+prevents unauthorized cross-user access.
