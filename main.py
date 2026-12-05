@@ -2,8 +2,10 @@
 
 from fastapi import FastAPI, Depends, HTTPException
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
+from fastapi.staticfiles import StaticFiles
 
 app = FastAPI()
+app.mount("/static", StaticFiles(directory="static"), name="static")
 
 security = HTTPBearer()
 
@@ -40,6 +42,19 @@ def home():
         "message": "IDOR/BOLA Security Testing Lab",
         "status": "Running"
     }
+
+
+# INTENTIONALLY VULNERABLE ENDPOINT - TASK 1 DEMONSTRATION
+@app.get("/api/demo/students/{student_id}")
+def demo_get_student(student_id: int):
+    if student_id not in students:
+        raise HTTPException(
+            status_code=404,
+            detail="Student not found"
+        )
+
+    # Deliberately no authentication or ownership check.
+    return students[student_id]
 
 
 # Check whether the user has a valid demo token

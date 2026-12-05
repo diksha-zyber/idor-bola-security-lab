@@ -1,0 +1,95 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard - Security Lab</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f4f8;
+            padding: 40px;
+        }
+
+        .dashboard {
+            max-width: 500px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px #ccc;
+        }
+
+        h1 {
+            color: #243b64;
+        }
+
+        .student-info {
+            margin-top: 20px;
+            line-height: 2;
+        }
+
+        #status {
+            color: #555;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="dashboard">
+        <h1>Student Dashboard</h1>
+
+        <p>Local API Security Testing Lab</p>
+
+        <div id="status">Loading student information...</div>
+
+        <div class="student-info" id="studentInfo"></div>
+    </div>
+
+    <script>
+        // Read student ID from the URL
+        const params = new URLSearchParams(window.location.search);
+        const studentId = params.get("userId");
+
+        async function loadStudent() {
+            const status = document.getElementById("status");
+            const studentInfo = document.getElementById("studentInfo");
+
+            if (!studentId) {
+                status.textContent = "No student ID provided in URL.";
+                return;
+            }
+
+            try {
+                // Request student data from our local API
+                const response = await fetch(
+                    `/api/demo/students/${encodeURIComponent(studentId)}`
+                );
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.detail || "Unable to load student.");
+                }
+
+                status.textContent = "Student information loaded.";
+
+                studentInfo.innerHTML = `
+                    <p><strong>ID:</strong> ${data.id}</p>
+                    <p><strong>Name:</strong> ${data.name}</p>
+                    <p><strong>Email:</strong> ${data.email}</p>
+                `;
+
+            } catch (error) {
+                status.textContent = "Error: " + error.message;
+            }
+        }
+
+        loadStudent();
+    </script>
+
+</body>
+</html>

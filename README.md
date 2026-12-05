@@ -73,3 +73,32 @@ Install dependencies:
 ```bash
 python -m pip install -r requirements.txt
 ```
+## Task 1 – Black-Box Reconnaissance & URL Parameter Testing
+
+### Objective
+Demonstrate how an API can expose student records when it accepts a user-controlled identifier without authentication.
+
+### Implementation
+- Created a local student dashboard using HTML and JavaScript.
+- Used the URL parameter `userId` to select a student record.
+- Created an intentionally vulnerable FastAPI endpoint.
+- Inspected API requests using Chrome Developer Tools.
+- Reproduced unauthenticated requests using PowerShell cURL.
+- Tested two synthetic student records: IDs 101 and 104.
+
+### Test Results
+
+| Test | Result |
+|---|---|
+| Student A (101) | HTTP 200 OK |
+| Student B (104) | HTTP 200 OK |
+| Authorization header | Not provided |
+| Session cookie | Not provided |
+
+### Evidence
+Screenshots and test observations are available in the `evidence/` directory.
+
+### Security Learning
+This exercise demonstrates why APIs must enforce authentication and server-side object-level authorization rather than trusting user-controlled identifiers.
+
+**Note:** This is a controlled educational demonstration using a self-created local application and synthetic data. No external production application was tested.
