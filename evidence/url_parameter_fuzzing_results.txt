@@ -1,0 +1,31 @@
+
+TASK 1 - URL PARAMETER FUZZING RESULTS
+
+Project: IDOR/BOLA Security Testing Lab
+Environment: Local FastAPI application
+Target: http://127.0.0.1:8000
+Testing Script: url_parameter_fuzz.py
+
+TEST DESCRIPTION:
+A Python script using the requests library was created
+to test consecutive student identifiers from 100 to 105.
+
+RESULTS:
+Student ID 100 - HTTP 404
+Student ID 101 - HTTP 200
+Student ID 102 - HTTP 404
+Student ID 103 - HTTP 404
+Student ID 104 - HTTP 200
+Student ID 105 - HTTP 404
+
+OBSERVATION:
+The API returned student records for IDs 101 and 104
+without authentication credentials.
+
+CONCLUSION:
+Manual identifier manipulation and automated URL
+parameter testing were successfully demonstrated.
+
+NOTE:
+Testing was performed only against the self-created
+local training application using synthetic data.

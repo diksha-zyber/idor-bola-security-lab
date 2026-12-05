@@ -56,3 +56,26 @@ The API returned Student B's synthetic information without authentication.
 
 STATUS:
 PASSED - Unauthenticated access reproduced.
+
+--------------------------------------------------
+
+THIRD TEST - INVALID STUDENT ID
+
+Dashboard URL:
+http://127.0.0.1:8000/static/dashboard.html?userId=999
+
+API Endpoint:
+/api/demo/students/999
+
+RESULT:
+HTTP 404 Not Found
+
+Dashboard Message:
+Error: Student not found
+
+OBSERVATION:
+The API correctly rejected an identifier that does not
+exist in the student records.
+
+STATUS:
+PASSED - Invalid identifier handling verified.

@@ -85,6 +85,8 @@ Demonstrate how an API can expose student records when it accepts a user-control
 - Inspected API requests using Chrome Developer Tools.
 - Reproduced unauthenticated requests using PowerShell cURL.
 - Tested two synthetic student records: IDs 101 and 104.
+- Created a Python URL parameter fuzzing script to test consecutive student IDs.
+- Tested IDs 100–105 and recorded HTTP 200 and 404 responses.
 
 ### Test Results
 
@@ -94,11 +96,19 @@ Demonstrate how an API can expose student records when it accepts a user-control
 | Student B (104) | HTTP 200 OK |
 | Authorization header | Not provided |
 | Session cookie | Not provided |
-
+| Student ID 999 | HTTP 404 Not Found |
+| URL parameter changed from 101 to 104 | Student B displayed |
+| Invalid identifier handling | Verified |
 ### Evidence
 Screenshots and test observations are available in the `evidence/` directory.
+- `url_parameter_fuzzing_results.txt` – Automated testing results.
+- `task1_url_parameter_fuzzing.png` – Screenshot of fuzzing output.
+- `url_parameter_fuzz.py` – Python testing script.
 
 ### Security Learning
 This exercise demonstrates why APIs must enforce authentication and server-side object-level authorization rather than trusting user-controlled identifiers.
+
+Manual URL parameter manipulation was performed using student IDs
+101, 104, and 999 to observe the API's response to valid and invalid identifiers.
 
 **Note:** This is a controlled educational demonstration using a self-created local application and synthetic data. No external production application was tested.
