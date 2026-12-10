@@ -26,18 +26,33 @@ It also demonstrates how to fix the vulnerability using server-side ownership va
 ## Project Structure
 
 ```text
+
 IDOR_BOLA_POC/
 │
 ├── evidence/
 │   ├── unauthenticated_access.txt
 │   ├── bola_cross_user_access.txt
 │   ├── remediation_results.txt
-│   └── automated_test_results.txt
+│   ├── automated_test_results.txt
+│   ├── dashboard_unauthenticated_access.txt
+│   ├── task1_student_a_response.png
+│   ├── task1_devtools_network.png
+│   ├── task1_curl_reproduction.png
+│   ├── task1_url_parameter_tampering.png
+│   ├── task1_url_parameter_fuzzing.png
+│   └── url_parameter_fuzzing_results.txt
+│
+├── static/
+│   └── dashboard.html
 │
 ├── main.py
 ├── test_main.py
+├── url_parameter_fuzz.py
+├── requirements.txt
 ├── Vulnerability_Report.md
-└── README.md
+├── README.md
+└── .gitignore
+
 ```
 
 The Python virtual environment (`venv`) is local and is not intended to be uploaded to GitHub.
@@ -85,7 +100,7 @@ Demonstrate how an API can expose student records when it accepts a user-control
 - Inspected API requests using Chrome Developer Tools.
 - Reproduced unauthenticated requests using PowerShell cURL.
 - Tested two synthetic student records: IDs 101 and 104.
-- Created a Python URL parameter fuzzing script to test consecutive student IDs.
+-Created a Python script to automate student-ID enumeration against the local API endpoint.
 - Tested IDs 100–105 and recorded HTTP 200 and 404 responses.
 
 ### Test Results
